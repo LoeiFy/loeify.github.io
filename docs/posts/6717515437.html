@@ -1,0 +1,127 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<link rel="shortcut icon" href="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" type="image/x-icon">
+<meta name="keywords" content="" />
+<meta name="description" content="something came up, coo coo coo" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" crossorigin="anonymous" />
+<link rel="stylesheet" href="/assets/style.css" />
+
+<title>
+🐦 Pigeon / 我把两个想法做成了 App，最后都卡在「录入」上
+</title>
+</head>
+<body>
+
+<div class="menu">
+  <span class="shadow"><button></button></span>
+  <button class="theme-toggle shadow" type="button" aria-label="Toggle dark mode">
+    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+  </button>
+  <a class="shadow" href="/">🐦 Pigeon</a>
+  <div class="shadow">
+  
+    <a href="/archives/">archives</a>
+  
+    <a href="/about/">about</a>
+  
+  </div>
+</div>
+
+
+<div class="container">
+  <div class="header">
+    <div>
+      
+<p>
+  
+  <a style="display:none" href="/categories/uncategorized/">Uncategorized</a>
+  
+  Last updated: December 01, 2026
+</p>
+
+      <h2>
+我把两个想法做成了 App，最后都卡在「录入」上
+</h2>
+    </div>
+  </div>
+
+  <div class="content">
+    <div>
+    
+<div class="markdown-body">
+<p>这两个点子我惦记挺久了，前段时间借着 vibe coding 一口气都做出来了。能跑，自己也都用了些日子。结果一个没留住。</p><!-- more -->
+
+<p>问题不在开发。数据库免费用，容器免费跑，代码有 AI 帮着写，一个人几天就能让东西转起来。真正让我撒手的是另外一件更日常的事：每天得往里填东西。</p><h2>
+  <a href="#目标管理：把小事换算成「离目标近了多少」" id="目标管理：把小事换算成「离目标近了多少」"></a>目标管理：把小事换算成「离目标近了多少」
+</h2><img width="1108" height="1656" alt="image" src="https://github.com/user-attachments/assets/c97934cb-2e07-4b54-8f97-f899e4298d19" />
+
+<p>它不问你打算干什么、干没干，只回答一件事：今天做的这些，让你的目标近了还是远了，近了多少。</p><p>所以它只有两个操作：设一个目标，随手记一句今天干了什么。不用填表，不用算卡路里。哪件事记在哪个目标头上、算多大分量、目标算不算达成，都让模型去判断。</p><h3>
+  <a href="#判断交给模型，边界交给规则" id="判断交给模型，边界交给规则"></a>判断交给模型，边界交给规则
+</h3><p>全扔给模型会飘，所以我的分法是：量化可以模糊，边界必须硬。不假设中间状态，因果链不拆开算，只做二值判断，进度不许虚高。这些听着琐碎，其实是这东西能不能被信的根本。用户只要见过一次进度条莫名其妙涨一截，就再也不会把它当回事。</p><h3>
+  <a href="#目标其实只有两类" id="目标其实只有两类"></a>目标其实只有两类
+</h3><p>结果型有截止日、有明确结果，比如三个月减五公斤、一个月里把房子定下来，到点看达没达到。过程型看的是连续性，比如每天跑三十分钟，界面是一张类似 GitHub 贡献图的日历，每天标一下达标还是没达标；带周期的过程型到期按打卡率算成绩，六成及格，七成五良好，九成优秀。</p><p>结果型还能再分三种：数值型看数字，体重、存款都算；里程碑型结果是二值的，但路上有固定步骤，买房就是看房、定金、签约，按步骤完成度走；探索型有判定标准，路径却规划不出来，比如找对象，干脆不给进度条，只留时间线和终局。</p><h3>
+  <a href="#事件怎么进系统" id="事件怎么进系统"></a>事件怎么进系统
+</h3><p>做法是把目标描述和「今天干了什么」一起交给模型，让它输出方向加一到五级的影响，再映射成进度。这样「去看了套房」和「交了定金」天然是两个量级，不用提前把所有事件枚举一遍。后来还发现，反复出现的事件可以降级成打卡：每天跑三十分钟这种事没什么好分析的，不必每次都过模型，也省 token。</p><h3>
+  <a href="#我卡在每天记一句" id="我卡在每天记一句"></a>我卡在每天记一句
+</h3><p>逻辑是通的，我自己建了几个目标，也老老实实记了一阵。然后问题就来了：记事件要花时间。头几天还行，往后每次打开都在想「这事儿还得记一下」，慢慢地就不想打开了。也不能说完全没有正反馈，目标达成确实爽，但一个目标本来就跑好几个月，爽点太远，撑不住每天这点麻烦。</p><p>除非它能自己记。不然我真没理由接着记。</p><h2>
+  <a href="#3D 房屋收纳：要解决的是「这东西在哪」" id="3D 房屋收纳：要解决的是「这东西在哪」"></a>3D 房屋收纳：要解决的是「这东西在哪」
+</h2><img width="1770" height="1586" alt="image" src="https://github.com/user-attachments/assets/fd489ad2-03de-4f43-93f3-f07e68f5406b" />
+
+<p>把家做成一个能点进去的 3D 模型，柜子分成格子，每件东西记在某一格里。找东西时搜一下，镜头自己飞到那一格。</p><p>同类应用我看过几个，大多要付费、只能一个人用、只有手机端，操作起来还卡。但让我真正在意的不是这些，是它们的位置：都在做「把家展示得好看」，我想解决的是「这东西到底在哪」。这两件事听着挺近，做出来的产品完全不是一回事。</p><h3>
+  <a href="#电脑负责建，手机负责找" id="电脑负责建，手机负责找"></a>电脑负责建，手机负责找
+</h3><p>分工很简单：建房子、摆家具、改结构都在电脑上，这类操作低频，也讲究精细；手机端只负责录入和查找，这两件事在手机上反而更快。让手机去改户型是给自己找麻烦，况且也没人天天改。</p><h3>
+  <a href="#整个家都用方块搭" id="整个家都用方块搭"></a>整个家都用方块搭
+</h3><p>这不是偷懒。一套方块能复用同一套拖拽、吸附、碰撞逻辑，房间和家具也能存进同一份数据里，只靠类型区分。观感靠颜色分区和描边补回来，尺寸按真实的来：衣柜两米四高、六十公分深，书桌七十五公分。衣柜内部不做真实建模，按用户填的行列数生成等分格子，每格能单独上色。</p><h3>
+  <a href="#三个反复调过的交互" id="三个反复调过的交互"></a>三个反复调过的交互
+</h3><p>最费心思的是三处。进到房间或家具里面，外壳变半透明、其余部分隐藏，既少干扰也少渲染压力。吊柜这种离地有高度的家具，主操作区是数值面板，3D 拖拽只负责微调和吸附到标准高度，纯靠拖是拖不准的。撤回做成全局的：不管在哪一层视图，Ctrl+Z 撤的都是上一步真实操作，切换视图算导航，不进历史。</p><h3>
+  <a href="#找东西不迷路" id="找东西不迷路"></a>找东西不迷路
+</h3><p>格子一多，光靠 3D 高亮根本分不清是哪一格。最后定下来的方案是文字给坐标、3D 给确认：搜索结果按层级排成面包屑，我家 › 主卧 › 衣柜 › 顶层挂衣区，每一级都能点；点哪一级镜头就飞过去，从全屋到房间、到家具、到格子，一层层收进来；角落再放一张 2D 小地图，实时显示镜头在房子里的位置，免得在 3D 里飞丢。</p><h3>
+  <a href="#用起来了，然后又停了" id="用起来了，然后又停了"></a>用起来了，然后又停了
+</h3><p>这个项目我是第一个用户，正好赶上搬家，就真拿它记东西。然后卡在建房子这一步：厨房那些柜子到底要不要建？碗碟这种东西要不要一件件记？我试过跳过不重要的，只记几样要紧的，可记着记着又觉得没意义——东西还会动，以后还得改。就这么停了。</p><h2>
+  <a href="#两个项目，同一个死因" id="两个项目，同一个死因"></a>两个项目，同一个死因
+</h2><p>放在一起看，卡住的地方是同一个：数据得靠人一条条喂进去。</p><p>目标管理要记事件，3D 收纳要记物品，而且都不是记一次就完——东西会变，目标会调，后面全是维护。这两件事都是纯人力，又没有即时回报，「达成目标」这种远期激励撑不住。功能做得再顺，我自己也找不到每天回来看它的理由。</p><p>拿博客比一下就清楚了。博客也要输入，也得写文章，AI 现在还能帮着写。但它没有维护义务：不用每天登录，不用保证数据最新，想写的时候写一篇就行。所以博客能用下去，这两个 app 不行。</p><p>现在回头看，判断一个工具值不值得做，也许不该先问「这功能有没有意思」，而该先问「数据从哪来、谁来养」。如果一个产品要求用户长期手工喂数据，那它多半没戳到真痛点，只是把一件麻烦事换了个更漂亮的壳。</p><p>所以下一步我想做的不是加功能，是把录入这件事拿掉：自动记录、从已有数据里推断，或者干脆不做需要长期维护的产品。这件事想明白了再动手，可能比我连着做两个 app 更快。</p>
+</div>
+
+<div class="post-tags">
+
+</div>
+
+<div class="source">
+  <a target="_blank" href="https://github.com/LoeiFy/loeify.github.io/issues/7">Source</a>
+</div>
+
+
+<div class="post-nav paginator">
+
+<a></a>
+
+
+<a class="nav-next" href="/posts/6194222461.html">
+  让 AI 每周替我们翻一遍 Sentry
+  <svg class="icon" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" width="30" height="30"><defs><style/></defs><path d="M448 672c-6.4 0-19.2 0-25.6-6.4-12.8-12.8-12.8-32 0-44.8L531.2 512 422.4 409.6c-12.8-12.8-12.8-32 0-44.8s32-12.8 44.8 0l128 128c12.8 12.8 12.8 32 0 44.8l-128 128c0 6.4-12.8 6.4-19.2 6.4z"/></svg>
+</a>
+
+</div>
+
+
+
+    </div>
+  </div>
+
+  <div class="footer">
+  <div>
+    <p>&copy; 2026 🐦 Pigeon</p>
+    <p>Powered by GitHub</p>
+  </div>
+  <a href="#" class="top">Top</a>
+</div>
+
+</div>
+
+<script src="/assets/script.js"></script>
+</body>
+</html>
